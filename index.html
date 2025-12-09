@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Anushikha Rani - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and Base Styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* Root Variables for Light and Dark Themes */
+    :root {
+      --bg-color: #b9ecfc;
+      --text-color: #060948;
+      --primary-color: #0e0330;
+      --secondary-color: #f4f7f7;
+      --accent-color: #007bff;
+      --border-radius: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #040031;
+      --text-color: #eaeaea;
+      --primary-color: #011522;
+      --secondary-color: #a7d5f6;
+      --accent-color: #1e90ff;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      transition: background .3s, color .3s;
+    }
+    nav {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:0 2rem; height:80px;
+      background: var(--nav-bg);
+      position: sticky; top:0; z-index:1000;
+    }
+    .logo { font-size:1.5rem; font-weight:600; color:var(--accent); }
+    nav ul { display:flex; list-style:none; }
+    nav ul li { margin:0 1rem; }
+    nav ul li a {
+      text-decoration:none; color: var(--text-color);
+      transition: color .3s, font-size .3s;
+    }
+    nav ul li a:hover {
+      color: var(--accent); font-size:1.05rem;
+    }
+    #theme-toggle {
+      background:none; border:none; font-size:1.2rem;
+      cursor:pointer; color: var(--text-color);
+    }
+
+    /* Layout for hero section */
+    .firstsection {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:2rem;
+      flex-wrap:wrap;
+      padding:2rem 1rem;
+    }
+    .leftsection {
+      flex:1 1 300px;
+    }
+    .rightsection {
+      flex:0 0 300px;
+    }
+    .purple, #element { color: var(--accent); }
+    .rightsection img {
+      width:100%;
+      height:auto;
+      object-fit:cover;
+      display:block;
+      filter: drop-shadow(0 4px 15px rgba(0,0,0,0.5));
+    }
+
+    .projects, .contact, footer { padding:2rem; text-align:center; }
+    .project-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:2rem;
+      margin-top:1.5rem;
+    }
+    .card {
+      background: var(--nav-bg);
+      padding:1rem; border-radius:8px;
+      transition: transform .3s, box-shadow .3s;
+      opacity:0; transform: translateY(30px);
+      cursor:pointer;
+    }
+    .card.visible {
+      opacity:1; transform: translateY(0);
+    }
+    .card img { width:100%; border-radius:5px; }
+    .card h3 { margin:0.75rem 0; }
+    .card-links {
+      display:flex; justify-content:space-evenly; margin-top:0.75rem;
+    }
+    .card-links a {
+      text-decoration:none;
+      color: var(--accent);
+      border:1px solid var(--accent);
+      padding:0.4rem 0.8rem;
+      border-radius:4px;
+      transition: background .3s, color .3s;
+    }
+    .card-links a:hover {
+      background: var(--accent); color: var(--text-color);
+    }
+
+    .modal-container {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      display:none; justify-content:center; align-items:center;
+      z-index:2000;
+    }
+    .modal-container.active { display:flex; }
+    .overlay {
+      position:absolute; top:0; left:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.7);
+    }
+    .modal-content {
+      position:relative;
+      background:var(--bg-color);
+      padding:2rem; border-radius:8px;
+      max-width:600px; max-height:80vh;
+      overflow-y:auto;
+    }
+    .modal-close {
+      position:absolute; top:10px; right:10px;
+      background:none; border:none; font-size:1.5rem; cursor:pointer;
+      color: var(--text-color);
+    }
+
+    .contact form {
+      display:flex; flex-direction:column;
+      max-width:500px; margin:1rem auto;
+    }
+    .contact input, .contact textarea {
+      margin-bottom:1rem; padding:.75rem;
+      border:none; border-radius:4px;
+      background: rgba(255,255,255,0.1);
+      color: var(--text-color);
+    }
+    .contact button {
+      background: var(--accent);
+      color: var(--text-color);
+      padding:.8rem; border:none;
+      border-radius:4px; cursor:pointer;
+      transition:background .3s;
+    }
+    .contact button:hover { background: rebeccapurple; }
+
+    footer {
+      background: var(--nav-bg);
+      color: var(--text-color);
+    }
+    .social-links a {
+      margin:0 .5rem; color: var(--accent);
+      text-decoration:none; font-size:1.3rem;
+    }
+    hr { border:0; background: var(--accent); height:1px; margin:2rem 0; }
+
+    @media(max-width:600px) {
+      .firstsection { flex-direction:column-reverse; text-align:center; }
+      .rightsection, .leftsection { flex:none; width:100%; }
+      nav ul { display:none; }
+    }
+    /* Circular Profile Image */
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* About Section */
+    .about {
+      padding: 2rem;
+      text-align: center;
+      background-color: #f4f4f4;
+      margin-top: 2rem;
+    }
+
+    .about h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      .profile-img {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    /* Navigation Bar */
+    header { background-color: var(--primary-color); padding: 1rem 0; }
+    nav ul { display: flex; justify-content: center; }
+    nav ul li { margin: 0 15px; }
+    nav ul li a { color: var(--secondary-color); font-weight: 600; }
+    .hamburger { display: none; font-size: 1.5rem; color: var(--secondary-color); cursor: pointer; }
+    .theme-toggle { cursor: pointer; font-size: 1.5rem; color: var(--secondary-color); }
+
+    /* Main Section */
+    .main-section { display: flex; justify-content: space-between; align-items: center; padding: 2rem; flex-wrap: wrap; }
+    .main-section .left { flex: 1; text-align: center; }
+    .main-section .right { flex: 1; text-align: center; }
+    .main-section img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid var(--primary-color); }
+
+    /* About Section */
+    .about { background-color: var(--secondary-color); padding: 2rem; text-align: center; border-radius: var(--border-radius); }
+
+    /* Projects Section */
+    .projects { padding: 2rem; background-color: var(--bg-color); }
+    .project { display: inline-block; width: 200px; margin: 1rem; cursor: pointer; text-align: center; }
+    .project img { width: 100%; border-radius: var(--border-radius); }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; }
+    .modal-content { background-color: var(--secondary-color); padding: 2rem; border-radius: var(--border-radius); width: 80%; max-width: 600px; }
+    .close { position: absolute; top: 10px; right: 10px; font-size: 2rem; cursor: pointer; }
+
+    /* Contact Form */
+    .contact { padding: 2rem; background-color: var(--secondary-color); text-align: center; border-radius: var(--border-radius); }
+    .contact form { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; }
+    .contact input, .contact textarea { padding: 0.75rem; margin: 0.5rem 0; border: 1px solid #ccc; border-radius: 4px; }
+    .contact button { padding: 0.75rem; background-color: var(--primary-color); color: var(--secondary-color); border: none; border-radius: 4px; cursor: pointer; }
+    .contact button:hover { background-color: var(--accent-color); }
+
+    /* Footer */
+    footer { background-color: var(--primary-color); color: var(--secondary-color); text-align: center; padding: 1rem; }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .main-section { flex-direction: column; text-align: center; }
+      .main-section .left, .main-section .right { flex: none; width: 100%; }
+      .hamburger { display: block; }
+      nav ul { display: none; flex-direction: column; }
+      nav ul.active { display: flex; }
+      nav ul li { margin: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+      <div class="logo" style="color: var(--secondary-color); text-align: center; font-weight: 600; font-size: 1.5rem;">Anushikha Rani</div>
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+    </nav>
+  </header>
+
+  <!-- Main Section -->
+  <section id="home" class="main-section">
+    <div class="left">
+      <h2>Hello, I’m <span class="purple">Anushikha Rani</span></h2>
+      <h2>and I am a passionate <span id="element"></span></h2>
+    </div>
+    <div class="right">
+      <img src="anushikha.png" alt="Anushikha Rani">
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>With a background in computer science, I specialize in front-end development and have experience working with various web technologies.</p>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <h2>Web Development Projects</h2>
+    <div class="project" onclick="openModal('project1')">
+      <img src="project1.png" alt="Project 1">
+      <p>Amazon clone</p>
+    </div>
+    <div class="project" onclick="openModal('project2')">
+      <img src="project2.png" alt="Project 2">
+      <p>Ecommerce</p>
+    </div>
+    <div class="project" onclick="openModal('project3')">
+      <img src="project3.png" alt="Project 3">
+      <p>Portfollio</p>
+    </div>
+    <div class="project" onclick="openModal('project4')">
+      <img src="project4.png" alt="Project 4">
+      <p>E-library</p>
+    </div>
+  </section>
+
+  <!-- Project Modals -->
+  <div id="project1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('project1')">&times;</span>
+      <h3>Amazon clone</h3>
+      <p>Amazon clone website</p>
+    </div>
+  </div>
+
+  <div id="project2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('project2')">&times;</span>
+      <h3>Ecommerce</h3>
+      <p>Ecommerce website for fashion and beauty</p>
+    </div>
+  </div>
+
+  <div id="project3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('project3')">&times;</span>
+      <h3>Portfollio</h3>
+      <p>My Portfolio including details </p>
+    </div>
+  </div>
+  <div id="project4" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('project4')">&times;</span>
+      <h3>E-library</h3>
+      <p>Helps student in academics with notes, pdfs, resources and ebooks with chatbot </p>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form action="submit_form.php" method="POST">
+      <input type="text" id="name" name="name" placeholder="Your Name" required>
+      <input type="email" id="email" name="email" placeholder="Your Email" required>
+      <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Anushikha Rani</p>
+    <div class="social-links">
+      <a href="#"><i class="fa-brands fa-github"></i></a>
+      <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script>
+    new Typed('#element', {
+      strings: ['Web Developer','Graphic Designer','UI Specialist','Android Developer'],
+      typeSpeed:20, loop:true
+    });
+    ScrollReveal().reveal('.reveal', {
+      distance: '40px',
+      origin: 'bottom',
+      opacity: 0,
+      duration: 800,
+      interval: 200,
+      easing: 'cubic-bezier(0.6,0.2,0.1,1)'
+    });
+
+    // Modal logic
+    document.querySelectorAll('.card').forEach(c => {
+      c.addEventListener('click', () => {
+        const m = document.getElementById(c.dataset.modal);
+        if (m) m.classList.add('active');
+      });
+    });
+    document.querySelectorAll('.modal-close, .overlay').forEach(el => {
+      el.addEventListener('click', e => {
+        e.currentTarget.closest('.modal-container').classList.remove('active');
+      });
+    });
+
+    // Form validation
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      const form = e.currentTarget;
+      const name = form.name.value.trim(), email = form.email.value.trim(), message = form.message.value.trim();
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!name || !pattern.test(email) || !message) {
+        alert('Please enter a valid name, email, and message.');
+        e.preventDefault();
+      }
+    });
+
+    // Theme toggle
+    const toggle = document.getElementById('theme-toggle'), root = document.documentElement;
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', next);
+    });
+    (() => {
+      const saved = localStorage.getItem('theme');
+      const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      const t = saved || system;
+      root.setAttribute('data-theme', t);
+      toggle.textContent = t === 'dark' ? '☀️' : '🌙';
+    })();
+
+    const express = require('express');
+    const { body, validationResult } = require('express-validator');
+    const bodyParser = require('body-parser');
+
+    const app = express();
+    app.use(bodyParser.urlencoded({ extended: false }));
+    app.use(express.static('public'));
+
+    app.post('/submit-form', [
+    body('name').trim().notEmpty(),
+    body('email').isEmail().normalizeEmail(),
+    body('message').trim().notEmpty()
+    ], (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).send('Invalid form data.');
+
+    res.send('✅ Message received!');
+    });
+
+    app.listen(3000, () => console.log('Server running on http://localhost:3000'));
+
+
+    function toggleMenu() {
+      const navLinks = document.querySelector('nav ul');
+      navLinks.classList.toggle('active');
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', newTheme);
+    }
+
+    function openModal(projectId) {
+      document.getElementById(projectId).style.display = 'flex';
+    }
+
+    function closeModal(projectId) {
+      document.getElementById(projectId).style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
